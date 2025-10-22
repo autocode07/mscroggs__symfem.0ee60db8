@@ -1,0 +1,16 @@
+*.pyc
+symfem/VERSION
+
+.*.swp
+
+build/
+dist/
+symfem.egg-info/
+docs/_build
+.coverage
+.coveralls_output
+
+joss/build.sh
+joss/paper.pdf
+
+_temp/
