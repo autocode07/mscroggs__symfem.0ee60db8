@@ -834,11 +834,6 @@ class Picture:
 
     def as_svg(self, filename: str = None) -> str:
         """Convert to an SVG."""
-        try:
-            import svgwrite
-        except ImportError:
-            raise ImportError("svgwrite is needed for plotting SVGs"
-                              " (pip install svgwrite)")
 
         scale, height, width, map_pt = self.compute_scale("px")
 
