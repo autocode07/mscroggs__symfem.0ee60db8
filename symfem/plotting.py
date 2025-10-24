@@ -732,15 +732,6 @@ class Picture:
         """Add an arrow to the picture."""
         self.elements.append(Arrow(self.parse_point(start), self.parse_point(end), color, width))
 
-    def add_dof_marker(
-        self, point: PointOrFunction, number: int, color: str, bold: bool = True
-    ):
-        """Add a DOF marker."""
-        if bold:
-            self.add_ncircle(point, number, colors.BLACK, colors.BLACK, color)
-        else:
-            self.add_ncircle(point, number, color, color, colors.WHITE)
-
     def add_dof_arrow(
         self, point: PointOrFunction, direction: PointOrFunction, number: int,
         color: str = colors.PURPLE, shifted: bool = False, bold: bool = True
@@ -764,18 +755,6 @@ class Picture:
         self.elements.append(NCircle(
             self.parse_point(centre), number, color, text_color, fill_color, radius, font_size,
             width, font))
-
-    def add_math(self, point: PointTypeInput, math: str, color: str = colors.BLACK,
-                 font_size: int = 35):
-        """Create mathematical symbol.
-
-        Args:
-            point: The centre point to put the math
-            math: The math
-            color: The color of the math
-            font_size: The font size
-        """
-        self.elements.append(Math(self.parse_point(point), math, color, font_size))
 
     def add_fill(
         self, vertices: SetOfPointsOrFunctions, color: str = "red", opacity: float = 1.0
@@ -862,30 +841,6 @@ class Picture:
                 f.write(svg_string)
 
         return svg_string
-
-    def as_png(self, filename: str, png_scale: float = None, png_width: int = None,
-               png_height: int = None):
-        """Convert to a PNG."""
-        try:
-            from cairosvg import svg2png
-        except ImportError:
-            raise ImportError("CairoSVG is needed for plotting PNGs"
-                              " (pip install CairoSVG)")
-
-        if png_scale is not None:
-            assert png_width is None
-            assert png_height is None
-        elif png_width is not None:
-            assert png_height is None
-            png_scale = png_width / float(self.compute_scale("px")[2])
-        elif png_height is not None:
-            png_scale = png_height / float(self.compute_scale("px")[1])
-        else:
-            png_scale = 1.0
-
-        assert isinstance(png_scale, float)
-        assert filename.endswith(".png")
-        svg2png(bytestring=self.as_svg(None), write_to=filename, scale=png_scale)
 
     def as_tikz(self, filename: str = None) -> str:
         """Convert to tikz."""
